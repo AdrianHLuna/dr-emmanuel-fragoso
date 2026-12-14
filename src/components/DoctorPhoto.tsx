@@ -8,6 +8,8 @@ interface DoctorPhotoProps {
   src?: string;
   alt: string;
   className?: string;
+  imageClassName?: string;
+  loading?: "eager" | "lazy";
 }
 
 /**
@@ -17,7 +19,13 @@ interface DoctorPhotoProps {
  * fotos). Fallback honesto con la paleta real del sitio mientras no haya
  * foto real, nunca un ícono genérico roto.
  */
-export default function DoctorPhoto({ src, alt, className = "" }: DoctorPhotoProps) {
+export default function DoctorPhoto({
+  src,
+  alt,
+  className = "",
+  imageClassName = "",
+  loading,
+}: DoctorPhotoProps) {
   const [failed, setFailed] = useState(!src);
 
   if (failed) {
@@ -34,7 +42,15 @@ export default function DoctorPhoto({ src, alt, className = "" }: DoctorPhotoPro
 
   return (
     <div className={`relative h-full w-full overflow-hidden border-2 border-ink bg-surface ${className}`}>
-      <Image src={src as string} alt={alt} fill className="object-cover" sizes="(max-width: 1024px) 100vw, 40vw" onError={() => setFailed(true)} />
+      <Image
+        src={src as string}
+        alt={alt}
+        fill
+        className={`object-cover ${imageClassName}`}
+        sizes="(max-width: 1024px) 100vw, 40vw"
+        loading={loading}
+        onError={() => setFailed(true)}
+      />
     </div>
   );
 }

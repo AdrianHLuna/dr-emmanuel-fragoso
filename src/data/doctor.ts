@@ -32,6 +32,7 @@ export const doctor: DoctorProfile = {
   openingHours: ["Mo,Tu,We,Th,Fr,Sa 11:00-14:00", "Mo,Tu,We,Th,Fr,Sa 17:00-21:00"],
   acceptingNewPatients: true,
   photo: "/images/hero.jpg",
+  aboutPhoto: "/images/aboutme.jpg",
   bio:
     "El Dr. Pedro Emanuel Fragoso Barrios es Cirujano General con alta especialidad en Trasplante Renal, con consulta en el Sanatorio Metropolitano de Ciudad Valles, San Luis Potosí. A lo largo de más de 10 años de práctica clínica ha atendido a más de 10,000 pacientes y realizado más de 1,000 procedimientos y cirugías, combinando la cirugía general de mínima invasión (colecistectomía y apendicectomía laparoscópicas, reparación de hernias) con el manejo quirúrgico especializado de la enfermedad renal crónica, incluyendo el trasplante renal — un área que requiere formación específica más allá de la cirugía general convencional. Es miembro certificado por el Consejo Mexicano de Cirugía General y cuenta con formación avanzada en laparoscopia, egresado de la Universidad Autónoma de San Luis Potosí con especialidad en la Universidad Nacional Autónoma de México.",
   philosophy:

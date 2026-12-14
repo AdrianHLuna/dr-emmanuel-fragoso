@@ -95,7 +95,7 @@ export default function Home() {
               flotando sobre el borde inferior de la foto. */}
           <div className="hidden min-h-[360px] items-center lg:flex">
             <div className="relative aspect-[4/3] w-full">
-              <DoctorPhoto src={doctor.photo} alt={`${doctor.title} ${doctor.name}`} />
+              <DoctorPhoto src={doctor.photo} alt={`${doctor.title} ${doctor.name}`} imageClassName="object-top" loading="eager" />
               <div className="absolute -bottom-8 left-6 right-6 border-2 border-ink bg-background p-5 shadow-[0_8px_0_0_var(--color-ink)]">
                 <div className="absolute -top-3 left-5 bg-background px-2 text-xs font-semibold text-muted-foreground">
                   Expediente profesional
@@ -121,7 +121,7 @@ export default function Home() {
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.8fr_1.2fr]">
           {/* Foto grande del doctor — siempre reservada, también aquí (feedback 2026-12-08). */}
           <div className="relative aspect-[5/6] lg:sticky lg:top-28 lg:self-start">
-            <DoctorPhoto src={doctor.photo} alt={`${doctor.title} ${doctor.name}`} />
+            <DoctorPhoto src={doctor.aboutPhoto ?? doctor.photo} alt={`${doctor.title} ${doctor.name} en consulta`} imageClassName="object-[30%_center]" />
           </div>
 
           <div>
