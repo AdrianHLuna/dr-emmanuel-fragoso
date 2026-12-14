@@ -4,6 +4,7 @@ import { generateHomeSchemas } from "@/lib/schemas";
 import { formatCredentials } from "@/lib/credentials";
 import StructuredData from "@/components/StructuredData";
 import SutureMotif from "@/components/SutureMotif";
+import DoctorPhoto from "@/components/DoctorPhoto";
 import PracticeAreaGroups from "@/components/PracticeAreaGroups";
 import ServiceShowcase from "@/components/ServiceShowcase";
 import SymptomAlternatingList from "@/components/SymptomAlternatingList";
@@ -57,8 +58,8 @@ export default function Home() {
           "ficha" tipo expediente clínico al borde, no en una banda aparte
           debajo. Altura exacta a 100vh vía --header-h (AGENTS.md §5). */}
       <section className="relative flex min-h-[calc(100dvh-var(--header-h,104px))] flex-col overflow-hidden bg-background text-foreground">
-        <div className="relative z-10 mx-auto grid flex-1 max-w-6xl items-center gap-10 px-4 py-20 lg:grid-cols-[1.3fr_0.9fr]">
-          <div>
+        <div className="relative z-10 mx-auto grid flex-1 max-w-6xl items-stretch gap-10 px-4 py-20 lg:grid-cols-[1fr_1fr]">
+          <div className="flex flex-col justify-center">
             <span className="inline-flex w-fit items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-4 py-1.5 text-xs font-semibold text-accent">
               Alta especialidad en trasplante renal
             </span>
@@ -88,52 +89,68 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="relative border-2 border-ink bg-surface p-7">
-            <div className="absolute -top-3 left-7 bg-background px-2 text-xs font-semibold text-muted-foreground">
-              Expediente profesional
-            </div>
-            <div className="mb-5 w-full max-w-[220px]">
-              <SutureMotif tone="dark" />
-            </div>
-            <dl className="space-y-5">
-              {doctor.stats?.map((stat, i) => (
-                <div key={i} className="flex items-baseline justify-between gap-3 border-t border-border pt-4 first:border-t-0 first:pt-0">
-                  <dt className="text-sm text-muted-foreground">{stat.label}</dt>
-                  <dd className="font-heading text-2xl font-bold text-primary">{stat.value}</dd>
+          {/* Foto del doctor — marco más grande, menos alargado (aspect
+              4/3 en vez de 5/6), sin el adorno de sutura al lado (feedback
+              2026-12-08: se quitó esa instancia). La ficha de cifras sigue
+              flotando sobre el borde inferior de la foto. */}
+          <div className="hidden min-h-[360px] items-center lg:flex">
+            <div className="relative aspect-[4/3] w-full">
+              <DoctorPhoto src={doctor.photo} alt={`${doctor.title} ${doctor.name}`} />
+              <div className="absolute -bottom-8 left-6 right-6 border-2 border-ink bg-background p-5 shadow-[0_8px_0_0_var(--color-ink)]">
+                <div className="absolute -top-3 left-5 bg-background px-2 text-xs font-semibold text-muted-foreground">
+                  Expediente profesional
                 </div>
-              ))}
-            </dl>
+                <div className="mb-3 w-full max-w-[160px]">
+                  <SutureMotif tone="dark" />
+                </div>
+                <dl className="grid grid-cols-3 gap-2">
+                  {doctor.stats?.map((stat, i) => (
+                    <div key={i} className="text-center">
+                      <dd className="font-heading text-xl font-bold text-primary">{stat.value}</dd>
+                      <dt className="mt-0.5 text-[11px] leading-tight text-muted-foreground">{stat.label}</dt>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       <section aria-labelledby="about-heading" className="px-4 py-20">
-        <div className="mx-auto max-w-4xl">
-          <span className="inline-block rounded-full bg-accent/10 px-4 py-1.5 text-xs font-semibold text-accent">
-            Sobre el doctor
-          </span>
-          <h2 id="about-heading" className="font-heading mt-4 text-2xl font-bold text-foreground md:text-3xl">
-            Dr. Pedro Emanuel Fragoso Barrios
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-muted-foreground">{doctor.bio}</p>
-          <blockquote className="mt-6 border-l-2 border-primary pl-5 italic text-foreground/80">
-            {doctor.philosophy}
-          </blockquote>
-          <p className="mt-6 text-xs text-muted-foreground">{formatCredentials(doctor)}</p>
+        <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+          {/* Foto grande del doctor — siempre reservada, también aquí (feedback 2026-12-08). */}
+          <div className="relative aspect-[5/6] lg:sticky lg:top-28 lg:self-start">
+            <DoctorPhoto src={doctor.photo} alt={`${doctor.title} ${doctor.name}`} />
+          </div>
 
-          <div className="mt-10 grid gap-4 sm:grid-cols-2">
-            {doctor.certifications.map((cert, i) => (
-              <div key={i} className="border-2 border-ink bg-surface p-5">
-                <p className="font-semibold text-foreground">{cert.name}</p>
-                <p className="mt-1 text-sm text-muted-foreground">{cert.institution}</p>
-              </div>
-            ))}
-            {doctor.education.map((ed, i) => (
-              <div key={i} className="border-2 border-ink bg-surface p-5">
-                <p className="font-semibold text-foreground">{ed.degree}</p>
-                <p className="mt-1 text-sm text-muted-foreground">{ed.institution}</p>
-              </div>
-            ))}
+          <div>
+            <span className="inline-block rounded-full bg-accent/10 px-4 py-1.5 text-xs font-semibold text-accent">
+              Sobre el doctor
+            </span>
+            <h2 id="about-heading" className="font-heading mt-4 text-2xl font-bold text-foreground md:text-3xl">
+              Dr. Pedro Emanuel Fragoso Barrios
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground">{doctor.bio}</p>
+            <blockquote className="mt-6 border-l-2 border-primary pl-5 italic text-foreground/80">
+              {doctor.philosophy}
+            </blockquote>
+            <p className="mt-6 text-xs text-muted-foreground">{formatCredentials(doctor)}</p>
+
+            <div className="mt-10 grid gap-4 sm:grid-cols-2">
+              {doctor.certifications.map((cert, i) => (
+                <div key={i} className="border-2 border-ink bg-surface p-5">
+                  <p className="font-semibold text-foreground">{cert.name}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">{cert.institution}</p>
+                </div>
+              ))}
+              {doctor.education.map((ed, i) => (
+                <div key={i} className="border-2 border-ink bg-surface p-5">
+                  <p className="font-semibold text-foreground">{ed.degree}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">{ed.institution}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -169,6 +186,13 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Eco de baja presencia del motivo "Línea de Sutura" entre secciones
+          — el usuario pidió verlo repetido a través de la página, no solo
+          en Hero/CTA (feedback 2026-12-08). */}
+      <div className="mx-auto h-10 w-full max-w-xs opacity-20" aria-hidden="true">
+        <SutureMotif tone="dark" />
+      </div>
 
       <section aria-labelledby="symptoms-heading" className="bg-surface px-4 py-20">
         <div className="mx-auto max-w-3xl">
@@ -220,6 +244,10 @@ export default function Home() {
           )}
         </div>
       </section>
+
+      <div className="mx-auto h-10 w-full max-w-xs opacity-20" aria-hidden="true">
+        <SutureMotif tone="dark" />
+      </div>
 
       <section aria-labelledby="cta-heading" className="relative overflow-hidden bg-ink px-4 py-24 text-center text-ink-foreground">
         <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-0 w-[500px] max-w-[80vw] -translate-x-1/2 opacity-[0.15]">
