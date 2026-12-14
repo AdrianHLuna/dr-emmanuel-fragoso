@@ -1,0 +1,99 @@
+@import "tailwindcss";
+@plugin "tailwindcss-animate";
+
+/*
+ * Paleta real derivada por análisis de píxeles del logotipo real del Dr.
+ * Fragoso (LOGO/logo dr pedro trazo-01.png): ámbar quirúrgico #f7a940 y
+ * carbón #2e2b2d son los 2 únicos colores reales del logo — toda la paleta
+ * se deriva de ahí, sin inventar un segundo matiz de marca no presente en
+ * el logotipo real (mismo criterio ya aplicado en otros sitios del
+ * proyecto cuando sí hay logo real entregado).
+ */
+:root {
+  --header-h: 104px; /* fallback antes de que HeaderHeightVar mida el real */
+  --primary: #f7a940; /* ámbar real del logo — SOLO acento puntual (CTA/estados activos/líneas), nunca fondo de banda completa */
+  --primary-foreground: #2e2b2d;
+  --ink: #2e2b2d; /* carbón real del logo — tinta de texto y líneas estructurales, YA NO fondo de sección completa */
+  --ink-foreground: #f2efe8;
+  --accent: #7a2e2e; /* marrón-arterial NUEVO, fundamento real: tejido vascular/renal — color distintivo de Trasplante Renal, no usado por ningún otro sitio del registro */
+  --accent-foreground: #f6ece9;
+  --secondary: #3e4b4c; /* verde-pizarra quirúrgico NUEVO, fundamento real: color de ropa de quirófano — chrome secundario (bordes/fondos mutados), nunca acento vivo */
+  --secondary-foreground: #eef1f1;
+  --background: #f2efe8; /* papel cálido — fondo DOMINANTE de todo el sitio, incluido el Hero */
+  --surface: #ebe6db;
+  --foreground: #2e2b2d;
+  --muted: #e7e2d6;
+  --muted-foreground: #5c574e;
+  --border: #d9d2c2;
+}
+
+@theme inline {
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-display);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+}
+
+/* Bug real corregido desde el inicio en este sitio (hallazgo en
+   `dra-thamara-garcia`): declarar `--font-sans` en `@theme` NO basta en
+   Tailwind v4 para que el body realmente use esa fuente — hace falta esta
+   regla explícita, o todo el texto de párrafo cae en la fuente genérica
+   del sistema aunque los encabezados sí se vean bien. */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  /* Big Shoulders es variable con eje óptico (opsz); al máximo se acerca al
+     corte "Display" condensado que Next.js no expone como familia separada
+     en esta versión. */
+  font-variation-settings: "opsz" 72;
+  letter-spacing: -0.01em;
+}
+
+/* Motivo de marca "Línea de Sutura": redibuja el trazo del logo real
+   (tijera + hilo/aguja) como línea que se dibuja con stroke-dashoffset,
+   evocando una sutura quirúrgica — reutilizado en Hero/CTA, nunca el mismo
+   blob genérico de otros sitios del proyecto. */
+@keyframes suture-draw {
+  from { stroke-dashoffset: var(--suture-length, 600); opacity: 0; }
+  to { stroke-dashoffset: 0; opacity: 1; }
+}
+
+@keyframes stitch-pulse {
+  0%, 100% { opacity: 0.4; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+/* Entrada del panel de ServiceShowcase al cambiar de servicio seleccionado. */
+@keyframes suture-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-suture-in {
+  animation: suture-in 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
