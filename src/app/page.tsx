@@ -64,7 +64,7 @@ export default function Home() {
               Alta especialidad en trasplante renal
             </span>
             <h1 className="font-heading mt-6 max-w-2xl text-5xl font-bold leading-[1.02] tracking-tight sm:text-6xl">
-              Dr. Pedro Emanuel Fragoso Barrios
+              Dr. Pedro Emmanuel Fragoso Barrios
             </h1>
             <p className="mt-6 max-w-xl text-lg text-foreground/75">
               Cirugía general y trasplante renal en {doctor.city}, {doctor.state}. Más de 10 años de experiencia,
@@ -129,7 +129,7 @@ export default function Home() {
               Sobre el doctor
             </span>
             <h2 id="about-heading" className="font-heading mt-4 text-2xl font-bold text-foreground md:text-3xl">
-              Dr. Pedro Emanuel Fragoso Barrios
+              Dr. Pedro Emmanuel Fragoso Barrios
             </h2>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground">{doctor.bio}</p>
             <blockquote className="mt-6 border-l-2 border-primary pl-5 italic text-foreground/80">

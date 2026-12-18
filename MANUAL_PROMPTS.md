@@ -1,5 +1,5 @@
 # Manual de Prompts de Imágenes e Ilustraciones Médicas (AISO v3.1)
-## Dr. Pedro Emanuel Fragoso Barrios — Cirugía General y Trasplante Renal
+## Dr. Pedro Emmanuel Fragoso Barrios — Cirugía General y Trasplante Renal
 **Ciudad:** Ciudad Valles, San Luis Potosí
 
 **Extensión de archivo obligatoria: `.jpg` exacto.** El código de `/data` referencia cada imagen como `/images/{categoria}/{slug}.jpg` — al generar y nombrar las imágenes reales, usa exactamente esa extensión (no `.jpeg`, no `.png`). Un desajuste de extensión rompe la imagen en silencio (ya ocurrió en un sitio real de este proyecto).
