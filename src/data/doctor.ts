@@ -1,7 +1,7 @@
 import type { DoctorProfile } from "@/types/schema";
 
 export const doctor: DoctorProfile = {
-  name: "Pedro Emmanuel Fragoso Barrios",
+  name: "Pedro Emanuel Fragoso Barrios",
   title: "Dr.",
   specialty: "Cirugía General",
   specialistTitle: "Cirujano General",
@@ -34,7 +34,7 @@ export const doctor: DoctorProfile = {
   photo: "/images/hero.jpg",
   aboutPhoto: "/images/aboutme.jpg",
   bio:
-    "El Dr. Pedro Emmanuel Fragoso Barrios es Cirujano General con alta especialidad en Trasplante Renal, con consulta en el Sanatorio Metropolitano de Ciudad Valles, San Luis Potosí. A lo largo de más de 10 años de práctica clínica ha atendido a más de 10,000 pacientes y realizado más de 1,000 procedimientos y cirugías, combinando la cirugía general de mínima invasión (colecistectomía y apendicectomía laparoscópicas, reparación de hernias) con el manejo quirúrgico especializado de la enfermedad renal crónica, incluyendo el trasplante renal — un área que requiere formación específica más allá de la cirugía general convencional. Es miembro certificado por el Consejo Mexicano de Cirugía General y cuenta con formación avanzada en laparoscopia, egresado de la Universidad Autónoma de San Luis Potosí con especialidad en la Universidad Nacional Autónoma de México.",
+    "El Dr. Pedro Emanuel Fragoso Barrios es Cirujano General con alta especialidad en Trasplante Renal, con consulta en el Sanatorio Metropolitano de Ciudad Valles, San Luis Potosí. A lo largo de más de 10 años de práctica clínica ha atendido a más de 10,000 pacientes y realizado más de 1,000 procedimientos y cirugías, combinando la cirugía general de mínima invasión (colecistectomía y apendicectomía laparoscópicas, reparación de hernias) con el manejo quirúrgico especializado de la enfermedad renal crónica, incluyendo el trasplante renal — un área que requiere formación específica más allá de la cirugía general convencional. Es miembro certificado por el Consejo Mexicano de Cirugía General y cuenta con formación avanzada en laparoscopia, egresado de la Universidad Autónoma de San Luis Potosí con especialidad en la Universidad Nacional Autónoma de México.",
   philosophy:
     "Cada cirugía tiene una indicación precisa y una técnica correcta; mi labor es explicar con claridad el diagnóstico, las opciones reales de tratamiento y lo que implica cada procedimiento, para que el paciente decida con información completa, no con incertidumbre.",
   experience: [

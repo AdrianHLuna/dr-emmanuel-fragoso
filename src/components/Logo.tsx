@@ -16,7 +16,7 @@ export default function Logo({ variant = "mark", className = "" }: LogoProps) {
   return (
     <Image
       src={src}
-      alt="Dr. Pedro Emmanuel Fragoso Barrios — Cirugía General y Trasplante Renal"
+      alt="Dr. Pedro Emanuel Fragoso Barrios — Cirugía General y Trasplante Renal"
       width={isMark ? 100 : 560}
       height={isMark ? 140 : 280}
       priority
